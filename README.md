@@ -10,7 +10,7 @@ The license for these archives is available at `usr/share/licenses/megacmd/` for
 This includes the licensing terms of the original MEGA software.
 
 ## MEGAcmd Sync Issue
-Certain versions of MEGAcmd (tested from 2.1.1 to 2.7.1) contain a bug that can **unexpectedly move your cloud files to the Rubbish bin**. This may occur if `mega-sync` is executed immediately after adding a new sync pair while its state is still *Pending*. Recommendation: Avoid calling `mega-sync` immediately after creating a sync and wait a couple of seconds. See details: [https://github.com/meganz/MEGAcmd/issues/1121](https://github.com/meganz/MEGAcmd/issues/1121). Steps to reproduce under Alpine und Ubuntu can be found [here](./test/Testing.md).
+If used fron within a container, certain versions of MEGAcmd (tested from 2.1.1 to 2.7.1) contain a bug that can unexpectedly move your cloud files to the Rubbish bin. This may occur if `mega-sync` is executed immediately after adding a new sync pair while its state is still *Pending*. Recommendation: Avoid calling `mega-sync` immediately after creating a sync and wait a couple of seconds. See details: [https://github.com/meganz/MEGAcmd/issues/1121](https://github.com/meganz/MEGAcmd/issues/1121). Steps to reproduce under Alpine und Ubuntu can be found [here](./test/Testing.md).
 
 
 
@@ -24,10 +24,15 @@ Certain versions of MEGAcmd (tested from 2.1.1 to 2.7.1) contain a bug that can 
   ```bash
   docker exec -it megacmd-alpine /bin/bash
   ```
-* Start GitHub build by tagging:
+* Build MEGAcmd locally. Run this command inside the container:
   ```bash
-  git tag -a v2.7.1b1 -m "Release v2.7.1 (Build 1)"
-  git push origin v2.7.1b1
+  bash /scripts/build.sh
+  ```
+  The build installs MEGAcmd into `/tmp/mega_install` inside the container. The repository is mounted at `/workspace`.
+* Start a GitHub release build. Update `build.env`, including `RELEASE_TAG` and `RELEASE_NAME`, then run:
+  ```bash
+  bash scripts/release.sh --dry-run  # Preview the README changes and release tag
+  bash scripts/release.sh            # Commit the changes and push the release tag
   ```
 
 
