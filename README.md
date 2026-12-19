@@ -42,14 +42,14 @@ If used fron within a container, certain versions of MEGAcmd (tested from 2.1.1 
 * Download and use installation packages `tag.gz`:
   ```bash
   apk add --no-cache fuse gcompat util-linux zstd && \
-    VERSION=v2.7.1b1 && \
+    VERSION=v2.8.1b1 && \
     BASE_URL=https://github.com/heidrich76/megacmd-alpine/releases/download/$VERSION && \
     wget "$BASE_URL/megacmd_alpine_${VERSION}_$(uname -m).tar.gz" -O /tmp/megacmd.tar.gz && \
     tar -xzf /tmp/megacmd.tar.gz -C / && rm /tmp/megacmd.tar.gz
   ```
 * Download and use installation packages `apk`:
   ```bash
-  VERSION=v2.7.1b1 && \
+  VERSION=v2.8.1b1 && \
     BASE_URL=https://github.com/heidrich76/megacmd-alpine/releases/download/$VERSION && \
     wget "$BASE_URL/megacmd_alpine_${VERSION}_$(uname -m).apk" -O /tmp/megacmd.apk && \
     apk add --no-cache --allow-untrusted /tmp/megacmd.apk
